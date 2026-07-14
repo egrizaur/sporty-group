@@ -1,0 +1,30 @@
+### Publish a bet (fixed-config jackpot) -> contributes 5% of the stake
+POST http://localhost:8080/api/v1/bets
+Content-Type: application/json
+
+{
+  "betId": "bet-001",
+  "userId": "user-42",
+  "jackpotId": "JACKPOT_FIXED",
+  "betAmount": 100.00
+}
+
+### Publish a bet (variable-config jackpot)
+POST http://localhost:8080/api/v1/bets
+Content-Type: application/json
+
+{
+  "betId": "bet-002",
+  "userId": "user-42",
+  "jackpotId": "JACKPOT_VARIABLE",
+  "betAmount": 100.00
+}
+
+### Evaluate a bet for a reward
+POST http://localhost:8080/api/v1/bets/bet-001/reward
+
+### Inspect all jackpots (pool state)
+GET http://localhost:8080/api/v1/jackpots
+
+### Inspect a single jackpot
+GET http://localhost:8080/api/v1/jackpots/JACKPOT_FIXED

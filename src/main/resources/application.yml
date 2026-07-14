@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: jackpot-service
+  datasource:
+    url: jdbc:h2:mem:jackpot;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+# Kafka is disabled by default: bets are published via an in-memory mock that
+# logs the payload and processes it directly (no broker required). Enable real
+# Kafka with the 'kafka' profile (see application-kafka.yml).
+jackpot:
+  kafka:
+    enabled: false
+
+logging:
+  level:
+    com.sportygroup.jackpot: INFO
